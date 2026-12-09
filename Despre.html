@@ -1,103 +1,118 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact</title>
-    <style>
-        body {
-            background-color: #1e1e1e;
-            color: white;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        .content {
-            max-width: 800px;
-            margin: 50px auto;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-
-        p {
-            font-size: 18px;
-            line-height: 1.6;
-            margin-bottom: 20px;
-        }
-
-        .contact-info {
-            font-size: 18px;
-            margin-bottom: 30px;
-        }
-
-        form {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-        }
-
-        input, textarea {
-            width: 90%;
-            max-width: 600px;
-            padding: 10px;
-            margin: 10px 0;
-            border-radius: 5px;
-            border: none;
-            font-size: 16px;
-        }
-
-        textarea {
-            height: 100px;
-        }
-
-        .button {
-            background-color: brown;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-            border: none;
-            font-size: 16px;
-            cursor: pointer;
-            text-decoration: none;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-            transition: all 0.3s ease;
-        }
-
-        .button:hover {
-            background-color: darkred;
-            transform: scale(1.1);
-        }
-    </style>
+    <title>Despre & Contact | Bloodborne Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="content">
-        <h1>Atestat informatică</h1>
-        <p></p>
-        <p>Dumitrescu Luca</p>
-        <p>Promoția 2025</p>
-        <p>Colegiul național "Vlaicu Vodă"-Curtea de Argeș</p>
-        <div class="contact-info">
-            <p><strong>Email:</strong> shroudedinblood06@gmail.com</p>
-           
-        </div>
 
-       <p>Surse si videoclipuri:</p>
-        <p>https://en.wikipedia.org/wiki/Bloodborne</p>
-        <p>https://www.youtube.com/watch?v=bPDic2UwDlY&t=5s</p>
-        <p>https://www.youtube.com/watch?v=K2epiV-aeys&t=3s</p>
-        <a href="index.html" class="button" style="margin-top: 20px;">Home</a>
-    </div>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">YHARNAM ARCHIVE</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="experienta.html">Experiența mea</a>
+                <a href="boss-ranking.html">Boss Ranking</a>
+                <a href="despre.html" class="active">Despre</a>
+            </nav>
+        </div>
+    </header>
+
+    <main class="container fade-in">
+        <section class="hero-header">
+            <span class="eyebrow">Autor • Context • Bibliografie</span>
+            <h1>Despre Proiect</h1>
+            <p class="subtitle">Arhivă web dedicată universului Bloodborne.</p>
+        </section>
+
+        <section class="about-grid">
+            <!-- Card Autor & Educație -->
+            <article class="about-card">
+                <h2>Autor & Context</h2>
+                <p class="about-intro">
+                    Proiect realizat inițial pentru <strong>Atestatul la Informatică</strong> și ulterior modernizat ca aplicație web statică responsive.
+                </p>
+
+                <ul class="about-details">
+                    <li>
+                        <span class="detail-label">Autor</span>
+                        <span class="detail-value">Dumitrescu Luca</span>
+                    </li>
+                    <li>
+                        <span class="detail-label">Instituție</span>
+                        <span class="detail-value">Colegiul Național „Vlaicu Vodă” — Curtea de Argeș</span>
+                    </li>
+                    <li>
+                        <span class="detail-label">Promoția</span>
+                        <span class="detail-value">2025</span>
+                    </li>
+                    <li>
+                        <span class="detail-label">Contact</span>
+                        <a href="mailto:shroudedinblood06@gmail.com" class="detail-link">shroudedinblood06@gmail.com</a>
+                    </li>
+                </ul>
+            </article>
+
+            <!-- Card Tehnologii & Structură -->
+            <article class="about-card">
+                <h2>Tehnologii & Structură</h2>
+                <p class="about-intro">
+                    Site-ul este construit fără framework-uri externe, punând accent pe cod curat, design adaptiv și interactivitate client-side:
+                </p>
+
+                <div class="tech-tags">
+                    <span class="tech-tag">HTML5 Semantic</span>
+                    <span class="tech-tag">CSS3 Grid & Flexbox</span>
+                    <span class="tech-tag">Vanilla JavaScript</span>
+                    <span class="tech-tag">Google Fonts</span>
+                    <span class="tech-tag">GitHub Pages</span>
+                </div>
+
+                <p class="about-note">
+                    Include un player audio custom pentru coloana sonoră, layout responsive pentru desktop și mobil, precum și un sistem interactiv de filtrare și căutare pentru cei 22 de boși.
+                </p>
+            </article>
+        </section>
+
+        <!-- Card Surse și Referințe -->
+        <section class="sources-card">
+            <h2>Surse și Materiale Video</h2>
+            <p class="about-intro">Materialele de documentare și videoclipurile integrate în paginile proiectului:</p>
+
+            <ul class="sources-list">
+                <li>
+                    <a href="https://en.wikipedia.org/wiki/Bloodborne" target="_blank" rel="noopener noreferrer">
+                        <span class="source-title">Wikipedia — Bloodborne</span>
+                        <span class="source-url">en.wikipedia.org/wiki/Bloodborne ↗</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.youtube.com/watch?v=bPDic2UwDlY&t=5s" target="_blank" rel="noopener noreferrer">
+                        <span class="source-title">YouTube — Bloodborne Boss Ranking (theDeModcracy)</span>
+                        <span class="source-url">youtube.com/watch?v=bPDic2UwDlY ↗</span>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://www.youtube.com/watch?v=K2epiV-aeys&t=3s" target="_blank" rel="noopener noreferrer">
+                        <span class="source-title">YouTube — Tutorial rapid Bloodborne</span>
+                        <span class="source-url">youtube.com/watch?v=K2epiV-aeys ↗</span>
+                    </a>
+                </li>
+            </ul>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Bloodborne Fan Archive • Proiect web realizat de Luca Dumitrescu</p>
+    </footer>
+
 </body>
 
 </html>
