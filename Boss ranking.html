@@ -1,102 +1,373 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Boss Ranking</title>
-    <style>
-        body {
-            background-color: #1e1e1e;
-            color: white;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        .content {
-            max-width: 800px;
-            margin: 50px auto;
-            background: rgba(255, 255, 255, 0.1);
-            padding: 20px;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-            text-align: center;
-        }
-
-        h1 {
-            font-size: 36px;
-            margin-bottom: 20px;
-        }
-
-        p {
-            font-size: 18px;
-            line-height: 1.6;
-            margin-bottom: 30px;
-        }
-
-        .button {
-            background-color: brown;
-            color: white;
-            padding: 10px 20px;
-            border-radius: 5px;
-            border: none;
-            font-size: 16px;
-            cursor: pointer;
-            text-decoration: none;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-            transition: all 0.3s ease;
-        }
-
-        .button:hover {
-            background-color: darkred;
-            transform: scale(1.1);
-        }
-    </style>
+    <title>Boss Ranking | Bloodborne Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    <div class="content">
-        <h1>Boss Ranking</h1>
-        <p>
-            Mai jos este ranking-ul meu subiectiv, după dificultate, de la cel mai greu la cel mai ușor de învins, bazat pe mai multe playthrough-uri de-a lungul timpului.
-        </p>
 
-        <ol style="text-align: left; margin: 20px auto; max-width: 700px; font-size: 18px; color: #ccc;">
-            <li>Orphan of Kos</li>
-            <li>Laurence, the first Vicar</li>
-            <li>Ludwig, the Accursed</li>
-            <li>Martyr Logarius</li> 
-            <li>Lady Maria, of the Astral Clocktower</li>
-            <li>Gehrman, the first Hunter</li>
-            <li>Ebrietas, Daughter of the Cosmos</li>
-            <li>Rom, the Vacuous Spider</li>
-            <li>Father Gascoigne</li>
-            <li>Amygdala</li>
-            <li>Blood-Starved Beast</li>
-            <li>Vicar Amelia</li>
-            <li>Shadows of Yharnam</li>
-            <li>Moon Presence</li>
-            <li>Mergo's Wet Nurse</li>
-            <li>The One Reborn</li> 
-            <li>Living Failures</li>
-            <li>Darkbeast Paarl</li>
-            <li>Micolash, Host of the Nightmare</li>
-            <li>Celestial Emissary</li>
-            <li>Cleric Beast</li> 
-            <li>Witches of Hemwick</li>
-            
-            
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">YHARNAM ARCHIVE</a>
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="experienta.html">Experiența mea</a>
+                <a href="boss-ranking.html" class="active">Boss Ranking</a>
+                <a href="despre.html">Despre</a>
+            </nav>
+        </div>
+    </header>
 
-        </ol>
-        <iframe width="560" height="315" src="https://www.youtube.com/embed/bPDic2UwDlY?si=oej5dgDh6w4xKF7W" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-        <p style="font-size: 16px; color: #ccc; margin-top: 10px;"></p>
-        <p style="font-size: 16px; color: #ccc;">
-            <p style="font-size: 16px; color: #ccc; margin-top: 10px;">Sper că v-a placut videoclipul de la "theDeModcracy", găsiți partea a doua pe youtube.</p>
-        </p>
+    <main class="container fade-in">
+        <section class="hero-header">
+            <span class="eyebrow">22 Inamici • De la cel mai ușor la cel mai greu</span>
+            <h1>Boss Ranking</h1>
+            <p class="subtitle">Clasamentul meu subiectiv de dificultate, bazat pe mai multe playthrough-uri.</p>
+        </section>
 
-        <a href="index.html" class="button">Home</a>
-    </div>
+        <!-- Controale interactive de filtrare și căutare -->
+        <section class="ranking-controls">
+            <div class="filter-buttons" id="filter-buttons">
+                <button class="filter-btn active" data-filter="all">Toți (22)</button>
+                <button class="filter-btn" data-filter="dlc">The Old Hunters DLC (5)</button>
+                <button class="filter-btn" data-filter="base">Main Game (17)</button>
+                <button class="filter-btn" data-filter="top5">Top 5 Cei Mai Grei</button>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="boss-search" placeholder="Caută un boss (ex: Maria, Gascoigne)..." aria-label="Caută un boss">
+            </div>
+        </section>
+
+        <!-- Lista clasamentului (de la #22 la #1) -->
+        <section class="ranking-wrapper">
+            <ol class="boss-list" id="boss-list">
+                <li class="boss-item" data-category="base" data-rank="22">
+                    <span class="boss-rank">#22</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Witches of Hemwick</span>
+                        <span class="boss-location">Witch's Abode</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-c">Accesibil</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="21">
+                    <span class="boss-rank">#21</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Cleric Beast</span>
+                        <span class="boss-location">Great Bridge</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-c">Accesibil</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="20">
+                    <span class="boss-rank">#20</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Celestial Emissary</span>
+                        <span class="boss-location">Lumenflower Gardens</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-c">Accesibil</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="19">
+                    <span class="boss-rank">#19</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Micolash, Host of the Nightmare</span>
+                        <span class="boss-location">Nightmare of Mensis</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-c">Accesibil</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="18">
+                    <span class="boss-rank">#18</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Darkbeast Paarl</span>
+                        <span class="boss-location">Graveyard of the Darkbeast</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-c">Accesibil</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="dlc" data-rank="17">
+                    <span class="boss-rank">#17</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Living Failures</span>
+                        <span class="boss-location">Lumenflower Gardens</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-dlc">DLC</span>
+                        <span class="badge badge-tier-b">Dificultate Medie</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="16">
+                    <span class="boss-rank">#16</span>
+                    <div class="boss-info">
+                        <span class="boss-name">The One Reborn</span>
+                        <span class="boss-location">Yahar'gul, Unseen Village</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-b">Dificultate Medie</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="15">
+                    <span class="boss-rank">#15</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Mergo's Wet Nurse</span>
+                        <span class="boss-location">Mergo's Loft: Wet Nurse</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-b">Dificultate Medie</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="14">
+                    <span class="boss-rank">#14</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Moon Presence</span>
+                        <span class="boss-location">Hunter's Dream</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-b">Dificultate Medie</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="13">
+                    <span class="boss-rank">#13</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Shadows of Yharnam</span>
+                        <span class="boss-location">Forbidden Woods</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-b">Dificultate Medie</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="12">
+                    <span class="boss-rank">#12</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Vicar Amelia</span>
+                        <span class="boss-location">Grand Cathedral</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-b">Dificultate Medie</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="11">
+                    <span class="boss-rank">#11</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Blood-Starved Beast</span>
+                        <span class="boss-location">Old Yharnam</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-a">Provocare Serioasă</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="10">
+                    <span class="boss-rank">#10</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Amygdala</span>
+                        <span class="boss-location">Nightmare Frontier</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-a">Provocare Serioasă</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="9">
+                    <span class="boss-rank">#9</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Father Gascoigne</span>
+                        <span class="boss-location">Tomb of Oedon</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-a">Provocare Serioasă</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="8">
+                    <span class="boss-rank">#8</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Rom, the Vacuous Spider</span>
+                        <span class="boss-location">Moonside Lake</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-a">Provocare Serioasă</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="7">
+                    <span class="boss-rank">#7</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Ebrietas, Daughter of the Cosmos</span>
+                        <span class="boss-location">Altar of Despair</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-a">Provocare Serioasă</span>
+                    </div>
+                </li>
+
+                <li class="boss-item" data-category="base" data-rank="6">
+                    <span class="boss-rank">#6</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Gehrman, the First Hunter</span>
+                        <span class="boss-location">Hunter's Dream</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-a">Provocare Serioasă</span>
+                    </div>
+                </li>
+
+                <li class="boss-item top-tier" data-category="dlc" data-rank="5">
+                    <span class="boss-rank">#5</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Lady Maria of the Astral Clocktower</span>
+                        <span class="boss-location">Astral Clocktower</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-dlc">DLC</span>
+                        <span class="badge badge-tier-s">Coșmar Absolut</span>
+                    </div>
+                </li>
+
+                <li class="boss-item top-tier" data-category="base" data-rank="4">
+                    <span class="boss-rank">#4</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Martyr Logarius</span>
+                        <span class="boss-location">Forsaken Cainhurst Castle</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-tier-s">Coșmar Absolut</span>
+                    </div>
+                </li>
+
+                <li class="boss-item top-tier" data-category="dlc" data-rank="3">
+                    <span class="boss-rank">#3</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Ludwig, the Accursed</span>
+                        <span class="boss-location">Underground Corpse Pile</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-dlc">DLC</span>
+                        <span class="badge badge-tier-s">Coșmar Absolut</span>
+                    </div>
+                </li>
+
+                <li class="boss-item top-tier" data-category="dlc" data-rank="2">
+                    <span class="boss-rank">#2</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Laurence, the First Vicar</span>
+                        <span class="boss-location">Hunter's Nightmare</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-dlc">DLC</span>
+                        <span class="badge badge-tier-s">Coșmar Absolut</span>
+                    </div>
+                </li>
+
+                <li class="boss-item top-tier" data-category="dlc" data-rank="1">
+                    <span class="boss-rank">#1</span>
+                    <div class="boss-info">
+                        <span class="boss-name">Orphan of Kos</span>
+                        <span class="boss-location">Fishing Hamlet</span>
+                    </div>
+                    <div class="boss-tags">
+                        <span class="badge badge-dlc">DLC</span>
+                        <span class="badge badge-tier-s">Coșmar Absolut</span>
+                    </div>
+                </li>
+            </ol>
+
+            <p id="no-results" class="no-results" hidden>Niciun boss nu corespunde căutării tale.</p>
+        </section>
+
+        <!-- Video Section -->
+        <section class="video-section">
+            <h2 class="section-title">Comparație cu comunitatea</h2>
+            <p class="video-subtitle">Sper că v-a plăcut videoclipul de la „theDeModcracy” — găsiți partea a doua pe YouTube.</p>
+            <div class="video-wrapper">
+                <iframe 
+                    src="https://www.youtube.com/embed/bPDic2UwDlY?si=oej5dgDh6w4xKF7W" 
+                    title="theDeModcracy Bloodborne Boss Ranking" 
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                    referrerpolicy="strict-origin-when-cross-origin" 
+                    allowfullscreen>
+                </iframe>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Bloodborne Fan Archive • Proiect web realizat de Luca Dumitrescu</p>
+    </footer>
+
+    <script>
+        const filterButtons = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('boss-search');
+        const bossItems = document.querySelectorAll('.boss-item');
+        const noResults = document.getElementById('no-results');
+
+        let activeFilter = 'all';
+
+        function updateBossList() {
+            const query = searchInput.value.trim().toLowerCase();
+            let visibleCount = 0;
+
+            bossItems.forEach((item) => {
+                const category = item.dataset.category;
+                const rank = parseInt(item.dataset.rank, 10);
+                const text = item.textContent.toLowerCase();
+
+                const matchesFilter =
+                    activeFilter === 'all' ||
+                    (activeFilter === 'dlc' && category === 'dlc') ||
+                    (activeFilter === 'base' && category === 'base') ||
+                    (activeFilter === 'top5' && rank <= 5);
+
+                const matchesSearch = text.includes(query);
+
+                if (matchesFilter && matchesSearch) {
+                    item.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+
+            noResults.hidden = visibleCount > 0;
+        }
+
+        filterButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                filterButtons.forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeFilter = btn.dataset.filter;
+                updateBossList();
+            });
+        });
+
+        searchInput.addEventListener('input', updateBossList);
+    </script>
+
 </body>
 
 </html>
