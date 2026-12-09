@@ -12,4 +12,4 @@ Site web static creat de la zero în HTML și CSS, gândit ca un ghid introducti
 - `Experiența mea.html` — sfaturi și observații pentru începători
 
 ## Demo live
-Site-ul poate fi accesat direct aici: https://shroudedinblood.github.io/Bloodborne-website/
+Site-ul poate fi accesat direct aici: https://LucaDumitrescuGit.github.io/Bloodborne-website/
