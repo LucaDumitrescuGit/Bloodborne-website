@@ -1,126 +1,135 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ro">
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width,initial-scale=1">
-    <title>Atestat: Bloodborne</title>
-    <style>
-        
-        body {
-            background-color: black;
-            color: antiquewhite;
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-        }
-
-        
-        .nav-buttons {
-            text-align: center;
-            margin: 20px 0;
-        }
-
-        .nav-buttons a {
-            text-decoration: none;
-        }
-
-        .nav-buttons button {
-            background-color: brown;
-            color: white;
-            padding: 10px 20px;
-            border: none;
-            border-radius: 10px;
-            font-size: 16px;
-            margin: 0 10px;
-            cursor: pointer;
-            transition: all 0.3s ease;
-        }
-
-        .nav-buttons button:hover {
-            transform: scale(1.1);
-        }
-
-        
-        .nav-buttons .blue {
-            background-color: darkblue;
-        }
-
-        .nav-buttons .green {
-            background-color: green;
-        }
-
-        .nav-buttons .orange {
-            background-color: orange;
-        }
-
-        
-        h1 {
-            text-align: center;
-            font-size: 50px;
-            margin: 20px 0;
-        }
-
-        
-        .content {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: center;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 20px;
-        }
-
-        .content img {
-            max-width: 100%;
-            height: auto;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
-        }
-
-        .content p {
-            max-width: 500px;
-            margin: 20px;
-            font-size: 18px;
-            line-height: 1.6;
-        }
-
-        
-        audio {
-            display: block;
-            margin: 30px auto;
-        }
-    </style>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bloodborne | Hunter's Archive</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
-    
-    <div class="nav-buttons">
-        <a href="index.html"><button>Home</button></a>
-        <a href="Experiența mea.html"><button class="blue">Experiența mea</button></a>
-        <a href="Boss ranking.html"><button class="green">Boss ranking</button></a>
-        <a href="Despre.html"><button class="orange">Despre</button></a>
-    </div>
 
-    
-    <h1 style="color: antiquewhite;">Bloodborne</h1>
+    <header class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="nav-brand">YHARNAM ARCHIVE</a>
+            <nav class="nav-links">
+                <a href="index.html" class="active">Home</a>
+                <a href="experienta.html">Experiența mea</a>
+                <a href="boss-ranking.html">Boss Ranking</a>
+                <a href="despre.html">Despre</a>
+            </nav>
+        </div>
+    </header>
 
-    
-    <div class="content">
-        
-           <h2 style="color:antiquewhite"> Bloodborne este un joc de acțiune, horror, din 2015, dezvoltat de FromSoftware și publicat de Sony Computer Entertainment pentru PlayStation 4. Jocul urmărește un vânător prin orașul decrepit gotic, inspirat din epoca victoriană, Yharnam, ai cărui locuitori sunt afectați de o boală. 
-            Boala transmisă transformă locuitorii, numiți Yharnamites, în fiare îngrozitoare. Încercând să găsească sursa bolii, personajul jucătorului dezvăluie misterele orașului în timp ce se luptă cu fiarele și ființele cosmice. 
-            Lupta are un ritm rapid și necesită o abordare ofensivă pentru ca jucătorul să lupte împotriva hoardelor dense de inamici. Stilul de joc este high risk high reward, din cauza faptului că după ce e lovit de un inamic, există o deschidere în care jucătorul își poate recupera din viață atacând un inamic.</h2>
-        </p>
-        <img src="bloodborne.prg.jpg" alt="Bloodborne Artwork">
-    </div>
+    <main class="container">
+        <section class="hero-header">
+            <span class="eyebrow">FromSoftware • 2015 • Action Horror</span>
+            <h1>Bloodborne</h1>
+            <p class="subtitle">„Fear the Old Blood.”</p>
 
-    
-    <audio controls>
-        <source src="04. The Hunter.mp3" type="audio/mpeg">
-        Your browser does not support the audio element.
-    </audio>
+            <!-- Player audio stilizat -->
+            <div class="audio-player">
+                <button id="play-btn" class="play-btn" aria-label="Redă sau oprește muzica">▶</button>
+                <div class="audio-info">
+                    <span class="track-title">OST: The Hunter — Ryan Amon</span>
+                    <div class="progress-container" id="progress-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                </div>
+                <span class="audio-time" id="audio-time">0:00</span>
+                <audio id="bg-music" src="04. The Hunter.mp3" preload="metadata"></audio>
+            </div>
+        </section>
+
+        <section class="overview-grid">
+            <div class="overview-text">
+                <h2>Coșmarul din Yharnam</h2>
+                <p>
+                    <strong>Bloodborne</strong> este un joc de acțiune și horror din 2015, dezvoltat de FromSoftware și publicat de Sony Computer Entertainment pentru PlayStation 4. Jocul urmărește un vânător prin orașul decrepit gotic, inspirat din epoca victoriană, Yharnam, ai cărui locuitori sunt afectați de o boală misterioasă.
+                </p>
+                <p>
+                    Boala transmisă prin sânge îi transformă pe locuitori, numiți <em>Yharnamites</em>, în fiare îngrozitoare. Încercând să descopere sursa blestemului, jucătorul dezvăluie treptat secretele întunecate ale orașului în timp ce înfruntă atât bestii, cât și entități cosmice.
+                </p>
+                <p>
+                    Lupta are un ritm rapid și cere o abordare ofensivă împotriva hoardelor dense de inamici. Stilul de joc este construit pe principiul <strong>high risk, high reward</strong>: imediat după ce ești lovit, ai o fereastră scurtă de timp în care îți poți recupera o parte din viață atacând agresiv inamicul.
+                </p>
+            </div>
+
+            <div class="overview-media">
+                <img src="bloodborne.prg.jpg" alt="Bloodborne Hunter Artwork">
+            </div>
+        </section>
+
+        <section class="pillars-section">
+            <h2 class="section-title">Ce face jocul unic</h2>
+            <div class="pillars-grid">
+                <article class="pillar-card">
+                    <h3>Sistemul Rally</h3>
+                    <p>În loc să te ascunzi în spatele unui scut, jocul te recompensează dacă ripostezi imediat după ce încasezi o lovitură, transformând fiecare duel într-un schimb intens de atacuri.</p>
+                </article>
+
+                <article class="pillar-card">
+                    <h3>Trick Weapons</h3>
+                    <p>Fiecare armă are două forme distincte pe care le poți schimba chiar în mijlocul unui combo, adaptând raza și viteza loviturilor în funcție de inamic.</p>
+                </article>
+
+                <article class="pillar-card">
+                    <h3>Gotic & Cosmic Horror</h3>
+                    <p>Atmosfera pornește ca o vânătoare victoriană de vârcolaci și evoluează treptat într-un coșmar lovecraftian pe măsură ce acumulezi <em>Insight</em>.</p>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <p>Bloodborne Fan Archive • Proiect web realizat de Luca Dumitrescu</p>
+    </footer>
+
+    <script>
+        const audio = document.getElementById('bg-music');
+        const playBtn = document.getElementById('play-btn');
+        const progressBar = document.getElementById('progress-bar');
+        const progressContainer = document.getElementById('progress-container');
+        const audioTime = document.getElementById('audio-time');
+
+        playBtn.addEventListener('click', () => {
+            if (audio.paused) {
+                audio.play();
+                playBtn.textContent = '❚❚';
+            } else {
+                audio.pause();
+                playBtn.textContent = '▶';
+            }
+        });
+
+        audio.addEventListener('timeupdate', () => {
+            if (audio.duration) {
+                const percent = (audio.currentTime / audio.duration) * 100;
+                progressBar.style.width = `${percent}%`;
+                const mins = Math.floor(audio.currentTime / 60);
+                const secs = Math.floor(audio.currentTime % 60).toString().padStart(2, '0');
+                audioTime.textContent = `${mins}:${secs}`;
+            }
+        });
+
+        progressContainer.addEventListener('click', (e) => {
+            const width = progressContainer.clientWidth;
+            const clickX = e.offsetX;
+            if (audio.duration) {
+                audio.currentTime = (clickX / width) * audio.duration;
+            }
+        });
+
+        audio.addEventListener('ended', () => {
+            playBtn.textContent = '▶';
+            progressBar.style.width = '0%';
+            audioTime.textContent = '0:00';
+        });
+    </script>
 </body>
 
 </html>
