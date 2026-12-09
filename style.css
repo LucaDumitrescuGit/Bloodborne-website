@@ -467,7 +467,7 @@ h1 {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
+    gap: 20px;
     background-color: var(--bg-card);
     border: 1px solid var(--border-subtle);
     border-radius: 10px;
@@ -490,7 +490,8 @@ h1 {
     font-weight: 700;
     font-size: 1.2rem;
     color: var(--gold);
-    min-width: 44px;
+    min-width: 64px;
+    flex-shrink: 0;
 }
 
 .boss-info {
@@ -605,6 +606,6 @@ h1 {
     .boss-tags {
         width: 100%;
         justify-content: flex-start;
-        padding-left: 60px;
+        padding-left: 84px;
     }
 }
