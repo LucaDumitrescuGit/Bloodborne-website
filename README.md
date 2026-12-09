@@ -1,15 +1,17 @@
-# Bloodborne — Ghid pentru jucători noi
+# Bloodborne Fan Site
 
-Proiect realizat pentru atestatul de informatică (Colegiul Național „Vlaicu Vodă”, 2025).
+Proiect realizat inițial pentru atestatul de informatică (Colegiul Național „Vlaicu Vodă”, promoția 2025) și refăcut ulterior ca să aibă un design unitar, responsive și câteva funcționalități în JavaScript.
 
-## Despre proiect
-Site web static creat de la zero în HTML și CSS, gândit ca un ghid introductiv pentru jucătorii noi de *Bloodborne* — conține prezentarea jocului, un clasament al boșilor și o secțiune cu experiența personală și sfaturi practice.
+**Site live:** https://lucadumitrescugit.github.io/Bloodborne-website/
 
-## Structură
-- `index.html` — pagina principală
-- `Despre.html` — introducere în lumea și mecanicile jocului
-- `Boss ranking.html` — clasamentul și analiza dificultății boșilor
-- `Experiența mea.html` — sfaturi și observații pentru începători
+## Ce conține
+- **Pagina principală (`index.html`):** prezentarea jocului, mecanicile de bază și un mini-player audio pentru coloana sonoră.
+- **Experiența mea (`experienta.html`):** cum a fost primul contact cu jocul și un tutorial video pentru începători.
+- **Boss Ranking (`boss-ranking.html`):** clasamentul meu subiectiv pentru cei 22 de boși, cu căutare după nume și filtre (Main Game, DLC, Top 5).
+- **Despre (`despre.html`):** informații despre proiect, date de contact și sursele folosite.
+- **Stilizare (`style.css`):** toate regulile de design și layout într-un singur fișier CSS.
 
-## Demo live
-Site-ul poate fi accesat direct aici: https://LucaDumitrescuGit.github.io/Bloodborne-website/
+## Tehnologii folosite
+- HTML & CSS
+- JavaScript (pentru player-ul audio, căutare și filtrarea boșilor)
+- GitHub Pages
